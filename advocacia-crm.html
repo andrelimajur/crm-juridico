@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚖️ CRM Jurídico - Advocacia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        button, .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #059669;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-100);
+            padding-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gray-900);
+        }
+
+        /* ===== KPI GRID ===== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .kpi-card.success {
+            border-left-color: var(--secondary);
+        }
+
+        .kpi-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .kpi-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .kpi-card.success .kpi-value {
+            color: var(--secondary);
+        }
+
+        .kpi-card.warning .kpi-value {
+            color: var(--warning);
+        }
+
+        .kpi-card.danger .kpi-value {
+            color: var(--danger);
+        }
+
+        .kpi-subtitle {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* ===== KANBAN ===== */
+        .kanban-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .kanban-column {
+            background: var(--gray-100);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            min-height: 400px;
+        }
+
+        .kanban-header {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .kanban-count {
+            background: var(--primary);
+            color: white;
+            border-radius: 9999px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .kanban-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .kanban-card:hover {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .kanban-card-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--gray-900);
+        }
+
+        .kanban-card-area {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            background: var(--gray-100);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .kanban-card-value {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--gray-100);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-novo {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-em_contato {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        .status-interessado {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-reuniao {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-contrato {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-perdido {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 0.75rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray-600);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kanban-container {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 0.5rem;
+        }
+
+        .mt-4 {
+            margin-top: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .gap-1 {
+            gap: 0.5rem;
+        }
+
+        .gap-2 {
+            gap: 1rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray-600);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">⚖️ CRM Jurídico</div>
+            <div class="nav-buttons">
+                <button class="btn btn-primary btn-sm" onclick="openNewLeadModal()">+ Novo Lead</button>
+                <button class="btn btn-secondary btn-sm" onclick="switchTab('leads')">Leads</button>
+                <button class="btn btn-secondary btn-sm" onclick="switchTab('financeiro')">Financeiro</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- TAB: DASHBOARD -->
+        <div id="tab-dashboard" class="tab-content active">
+            <h2 style="margin-bottom: 1.5rem;">📊 Dashboard</h2>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total de Leads</div>
+                    <div class="kpi-value" id="kpi-leads">0</div>
+                    <div class="kpi-subtitle">Mês atual</div>
+                </div>
+
+                <div class="kpi-card success">
+                    <div class="kpi-label">Recebido</div>
+                    <div class="kpi-value" id="kpi-received">R$ 0</div>
+                    <div class="kpi-subtitle">Confirmado</div>
+                </div>
+
+                <div class="kpi-card warning">
+                    <div class="kpi-label">A Receber</div>
+                    <div class="kpi-value" id="kpi-pending">R$ 0</div>
+                    <div class="kpi-subtitle">Pendente</div>
+                </div>
+
+                <div class="kpi-card danger">
+                    <div class="kpi-label">Atraso</div>
+                    <div class="kpi-value" id="kpi-overdue">R$ 0</div>
+                    <div class="kpi-subtitle">Vencido</div>
+                </div>
+            </div>
+
+            <!-- KANBAN -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🎯 Funil de Leads</div>
+                </div>
+
+                <div class="kanban-container" id="kanban-container">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: LEADS -->
+        <div id="tab-leads" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 Leads</div>
+                    <button class="btn btn-primary btn-sm" onclick="openNewLeadModal()">+ Novo</button>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Área</th>
+                                <th>Status</th>
+                                <th>Prioridade</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-table-body">
+                            <!-- Preenchido por JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="leads-empty" class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <p>Nenhum lead criado ainda</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: FINANCEIRO -->
+        <div id="tab-financeiro" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">💰 Financeiro</div>
+                </div>
+
+                <!-- Sub Tabs -->
+                <div class="tabs" style="margin-bottom: 0;">
+                    <button class="tab-button active" onclick="switchFinanceTab('receivables')">Recebíveis</button>
+                    <button class="tab-button" onclick="switchFinanceTab('payments')">Pagamentos</button>
+                </div>
+
+                <!-- Recebíveis -->
+                <div id="finance-receivables" class="tab-content active" style="display: block; padding-top: 1.5rem;">
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Caso</th>
+                                    <th>Valor</th>
+                                    <th>Vencimento</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receivables-table-body">
+                                <!-- Preenchido por JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="receivables-empty" class="empty-state">
+                        <div class="empty-state-icon">💸</div>
+                        <p>Nenhum recebível criado ainda</p>
+                    </div>
+                </div>
+
+                <!-- Pagamentos -->
+                <div id="finance-payments" class="tab-content" style="padding-top: 1.5rem;">
+                    <button class="btn btn-primary btn-sm" onclick="openPaymentModal()" style="margin-bottom: 1rem;">
+                        + Registrar Pagamento
+                    </button>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                    <th>Método</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-table-body">
+                                <!-- Preenchido por JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="payments-empty" class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <p>Nenhum pagamento registrado ainda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: NOVO LEAD -->
+    <div id="modal-lead" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Novo Lead</div>
+                <button class="modal-close" onclick="closeModal('modal-lead')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nome *</label>
+                    <input type="text" id="lead-name" placeholder="Digite o nome" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="lead-email" placeholder="Digite o email" />
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="tel" id="lead-phone" placeholder="(85) 99999-9999" />
+                </div>
+                <div class="form-group">
+                    <label>Área de Prática</label>
+                    <select id="lead-area">
+                        <option value="">Selecione...</option>
+                        <option value="Criminal">Criminal</option>
+                        <option value="Família">Família</option>
+                        <option value="Alimentos">Alimentos</option>
+                        <option value="Previdenciário">Previdenciário</option>
+                        <option value="Cível">Cível</option>
+                        <option value="Trabalhista">Trabalhista</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Valor Estimado</label>
+                    <input type="number" id="lead-value" placeholder="R$ 0,00" step="100" />
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="lead-notes" placeholder="Observações sobre o lead..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('modal-lead')">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveLead()">Salvar Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PAGAMENTO -->
+    <div id="modal-payment" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Registrar Pagamento</div>
+                <button class="modal-close" onclick="closeModal('modal-payment')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Valor *</label>
+                    <input type="number" id="payment-amount" placeholder="R$ 0,00" step="0.01" />
+                </div>
+                <div class="form-group">
+                    <label>Data *</label>
+                    <input type="date" id="payment-date" />
+                </div>
+                <div class="form-group">
+                    <label>Método *</label>
+                    <select id="payment-method">
+                        <option value="">Selecione...</option>
+                        <option value="Pix">Pix</option>
+                        <option value="TED">TED</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Boleto">Boleto</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('modal-payment')">Cancelar</button>
+                <button class="btn btn-primary" onclick="savePayment()">Registrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        // ===== DADOS EM MEMORIA =====
+        let leads = JSON.parse(localStorage.getItem('crm_leads')) || [];
+        let receivables = JSON.parse(localStorage.getItem('crm_receivables')) || [];
+        let payments = JSON.parse(localStorage.getItem('crm_payments')) || [];
+
+        const statuses = ['novo', 'em_contato', 'interessado', 'reuniao', 'contrato', 'perdido'];
+
+        // ===== SALVAR NO LOCALSTORAGE =====
+        function saveData() {
+            localStorage.setItem('crm_leads', JSON.stringify(leads));
+            localStorage.setItem('crm_receivables', JSON.stringify(receivables));
+            localStorage.setItem('crm_payments', JSON.stringify(payments));
+        }
+
+        // ===== NOVO LEAD =====
+        function saveLead() {
+            const name = document.getElementById('lead-name').value;
+            const email = document.getElementById('lead-email').value;
+            const phone = document.getElementById('lead-phone').value;
+            const area = document.getElementById('lead-area').value;
+            const value = parseFloat(document.getElementById('lead-value').value) || 0;
+            const notes = document.getElementById('lead-notes').value;
+
+            if (!name) {
+                alert('Por favor, digite o nome do lead');
+                return;
+            }
+
+            const newLead = {
+                id: Date.now(),
+                name,
+                email,
+                phone,
+                area,
+                value,
+                notes,
+                status: 'novo',
+                priority: Math.random().toFixed(2),
+                createdAt: new Date().toLocaleDateString('pt-BR')
+            };
+
+            leads.push(newLead);
+            saveData();
+
+            // Limpar form
+            document.getElementById('lead-name').value = '';
+            document.getElementById('lead-email').value = '';
+            document.getElementById('lead-phone').value = '';
+            document.getElementById('lead-area').value = '';
+            document.getElementById('lead-value').value = '';
+            document.getElementById('lead-notes').value = '';
+
+            closeModal('modal-lead');
+            render();
+
+            alert('✅ Lead criado com sucesso!');
+        }
+
+        // ===== MUDANÇA DE STATUS =====
+        function changeLead Status(leadId, newStatus) {
+            const lead = leads.find(l => l.id === leadId);
+            if (lead) {
+                lead.status = newStatus;
+                saveData();
+                render();
+            }
+        }
+
+        // ===== NOVO PAGAMENTO =====
+        function savePayment() {
+            const amount = parseFloat(document.getElementById('payment-amount').value);
+            const date = document.getElementById('payment-date').value;
+            const method = document.getElementById('payment-method').value;
+
+            if (!amount || !date || !method) {
+                alert('Por favor, preencha todos os campos');
+                return;
+            }
+
+            const newPayment = {
+                id: Date.now(),
+                amount,
+                date,
+                method,
+                status: 'confirmado'
+            };
+
+            payments.push(newPayment);
+            saveData();
+
+            document.getElementById('payment-amount').value = '';
+            document.getElementById('payment-date').value = '';
+            document.getElementById('payment-method').value = '';
+
+            closeModal('modal-payment');
+            render();
+
+            alert('✅ Pagamento registrado!');
+        }
+
+        // ===== DELETAR LEAD =====
+        function deleteLead(leadId) {
+            if (confirm('Tem certeza que quer deletar este lead?')) {
+                leads = leads.filter(l => l.id !== leadId);
+                saveData();
+                render();
+                alert('✅ Lead deletado');
+            }
+        }
+
+        // ===== RENDER DASHBOARD =====
+        function render() {
+            renderKPIs();
+            renderKanban();
+            renderLeadsTable();
+            renderFinancial();
+        }
+
+        function renderKPIs() {
+            document.getElementById('kpi-leads').textContent = leads.length;
+
+            const totalReceived = payments.reduce((sum, p) => sum + p.amount, 0);
+            document.getElementById('kpi-received').textContent = `R$ ${totalReceived.toLocaleString('pt-BR')}`;
+
+            const totalPending = receivables.reduce((sum, r) => sum + r.amount, 0);
+            document.getElementById('kpi-pending').textContent = `R$ ${totalPending.toLocaleString('pt-BR')}`;
+
+            const overdue = receivables.filter(r => new Date(r.dueDate) < new Date() && r.status === 'pendente')
+                .reduce((sum, r) => sum + r.amount, 0);
+            document.getElementById('kpi-overdue').textContent = `R$ ${overdue.toLocaleString('pt-BR')}`;
+        }
+
+        function renderKanban() {
+            const container = document.getElementById('kanban-container');
+            container.innerHTML = '';
+
+            statuses.forEach(status => {
+                const leadsInStatus = leads.filter(l => l.status === status);
+                const statusLabel = status.replace(/_/g, ' ').toUpperCase();
+
+                const html = `
+                    <div class="kanban-column">
+                        <div class="kanban-header">
+                            <span>${statusLabel}</span>
+                            <div class="kanban-count">${leadsInStatus.length}</div>
+                        </div>
+                        <div>
+                            ${leadsInStatus.length === 0 ? '<div class="empty-state">Vazio</div>' : ''}
+                            ${leadsInStatus.map(lead => `
+                                <div class="kanban-card">
+                                    <div class="kanban-card-name">${lead.name}</div>
+                                    <div class="kanban-card-area">${lead.area}</div>
+                                    <div class="kanban-card-value">R$ ${lead.value.toLocaleString('pt-BR')}</div>
+                                    <div class="mt-2">
+                                        <select style="width: 100%; padding: 0.25rem; font-size: 0.75rem;" 
+                                            onchange="changeLead Status(${lead.id}, this.value)">
+                                            ${statuses.map(s => `<option value="${s}" ${s === lead.status ? 'selected' : ''}>${s}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                container.innerHTML += html;
+            });
+        }
+
+        function renderLeadsTable() {
+            const tbody = document.getElementById('leads-table-body');
+            const empty = document.getElementById('leads-empty');
+
+            if (leads.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            tbody.innerHTML = leads.map(lead => `
+                <tr>
+                    <td><strong>${lead.name}</strong></td>
+                    <td>${lead.email || '-'}</td>
+                    <td>${lead.area || '-'}</td>
+                    <td><span class="status-badge status-${lead.status}">${lead.status}</span></td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Math.min(lead.priority * 100, 100)}%"></div>
+                        </div>
+                        <small>${(lead.priority * 100).toFixed(0)}%</small>
+                    </td>
+                    <td>R$ ${lead.value.toLocaleString('pt-BR')}</td>
+                    <td>
+                        <button class="btn btn-sm" onclick="editLead(${lead.id})">Editar</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteLead(${lead.id})">X</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderFinancial() {
+            // Recebíveis
+            const receivablesBody = document.getElementById('receivables-table-body');
+            const receivablesEmpty = document.getElementById('receivables-empty');
+
+            if (receivables.length === 0) {
+                receivablesBody.innerHTML = '';
+                receivablesEmpty.style.display = 'block';
+            } else {
+                receivablesEmpty.style.display = 'none';
+                receivablesBody.innerHTML = receivables.map(r => `
+                    <tr>
+                        <td>${r.caseNumber || '-'}</td>
+                        <td>R$ ${r.amount.toLocaleString('pt-BR')}</td>
+                        <td>${r.dueDate}</td>
+                        <td><span class="status-badge status-${r.status}">${r.status}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="markAsPaid(${r.id})">Marcar Pago</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Pagamentos
+            const paymentsBody = document.getElementById('payments-table-body');
+            const paymentsEmpty = document.getElementById('payments-empty');
+
+            if (payments.length === 0) {
+                paymentsBody.innerHTML = '';
+                paymentsEmpty.style.display = 'block';
+            } else {
+                paymentsEmpty.style.display = 'none';
+                paymentsBody.innerHTML = payments.map(p => `
+                    <tr>
+                        <td>${p.date}</td>
+                        <td>R$ ${p.amount.toLocaleString('pt-BR')}</td>
+                        <td>${p.method}</td>
+                        <td><span class="status-badge" style="background: #dcfce7; color: #166534;">✓ Confirmado</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // ===== MODALS =====
+        function openNewLeadModal() {
+            document.getElementById('modal-lead').classList.add('active');
+        }
+
+        function openPaymentModal() {
+            document.getElementById('modal-payment').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ===== TABS =====
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        function switchFinanceTab(tabName) {
+            document.querySelectorAll('[id^="finance-"]').forEach(el => el.classList.remove('active'));
+            document.getElementById('finance-' + tabName).classList.add('active');
+
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function editLead(leadId) {
+            alert('Editar lead #' + leadId);
+        }
+
+        function markAsPaid(receivableId) {
+            alert('Marcar recebível #' + receivableId + ' como pago');
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set today's date
+            document.getElementById('payment-date').valueAsDate = new Date();
+
+            // Carregar dados de demonstração se vazio
+            if (leads.length === 0) {
+                leads = [
+                    { id: 1, name: 'Maria Silva', email: 'maria@example.com', phone: '(85) 99999-1111', area: 'Alimentos', value: 3500, notes: 'Caso urgente', status: 'novo', priority: 0.85, createdAt: new Date().toLocaleDateString('pt-BR') },
+                    { id: 2, name: 'João Santos', email: 'joao@example.com', phone: '(85) 99999-2222', area: 'Criminal', value: 5000, notes: 'Em progresso', status: 'em_contato', priority: 0.72, createdAt: new Date().toLocaleDateString('pt-BR') },
+                    { id: 3, name: 'Pedro Costa', email: 'pedro@example.com', phone: '(85) 99999-3333', area: 'Previdenciário', value: 8000, notes: 'Aguardando resposta', status: 'interessado', priority: 0.90, createdAt: new Date().toLocaleDateString('pt-BR') },
+                ];
+
+                receivables = [
+                    { id: 1, caseNumber: 'Caso #001', amount: 3500, dueDate: '2026-02-15', status: 'pendente' },
+                    { id: 2, caseNumber: 'Caso #002', amount: 2500, dueDate: '2026-02-20', status: 'pendente' },
+                ];
+
+                payments = [
+                    { id: 1, amount: 1500, date: '2026-01-25', method: 'Pix', status: 'confirmado' },
+                    { id: 2, amount: 2000, date: '2026-01-28', method: 'TED', status: 'confirmado' },
+                ];
+
+                saveData();
+            }
+
+            render();
+        });
+
+        // Fechar modal clicando fora
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
